@@ -1,0 +1,5 @@
+IF DB_ID(N'ipos') IS NULL
+BEGIN
+    CREATE DATABASE [ipos];
+END;
+GO

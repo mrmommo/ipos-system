@@ -1,0 +1,23 @@
+name: ipos-backend
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ipos-system-backend:latest
+    environment:
+      DB_URL: "jdbc:sqlserver://db:1433;databaseName=ipos;encrypt=true;trustServerCertificate=true"
+      DB_USERNAME: sa
+      DB_PASSWORD: "${DB_PASSWORD:-Yourpass111}"
+      DDL_AUTO: update
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    networks:
+      - ipos-network
+    restart: unless-stopped
+
+networks:
+  ipos-network:
+    name: ipos-system-network
+    external: true

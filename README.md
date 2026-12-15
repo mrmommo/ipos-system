@@ -1,5 +1,38 @@
 # quản lý chung cư bluemoon
 
+## Docker: database, backend và frontend riêng
+
+Từ thư mục gốc của repository:
+
+```powershell
+Copy-Item .env.example .env
+docker compose -f docker-compose.db.yml up --build -d
+docker compose -f docker-compose.backend.yml up --build -d
+docker compose -f docker-compose.frontend.yml up --build -d
+```
+
+- Backend: `http://localhost:8080`
+- Frontend: `http://localhost:5173`
+- SQL Server: `localhost:1433`
+- Database được khởi tạo: `ipos`
+- Dữ liệu SQL Server được lưu trong Docker volume `ipos_db_data`
+
+Có thể đổi `DB_PASSWORD`, `SQLSERVER_PORT`, `BACKEND_PORT` và `FRONTEND_PORT` trong `.env`.
+
+Để dừng từng phần:
+
+```powershell
+docker compose -f docker-compose.backend.yml down
+docker compose -f docker-compose.db.yml down
+docker compose -f docker-compose.frontend.yml down
+```
+
+Để xóa luôn dữ liệu database:
+
+```powershell
+docker compose -f docker-compose.db.yml down -v
+```
+
 
 
 ## Getting started
