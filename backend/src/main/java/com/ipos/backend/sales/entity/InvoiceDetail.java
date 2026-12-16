@@ -24,7 +24,7 @@ public class InvoiceDetail {
     // Chi tiết thuộc về hóa đơn nào
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "invoice_id", nullable = false)
-    private Invoice invoiceId;
+    private Invoice invoice;
 
     // Sản phẩm được xuất từ lô nào
     @ManyToOne(fetch = FetchType.LAZY)

@@ -19,7 +19,7 @@ public class Product {
     @Id   // primary key
     @GeneratedValue(strategy = GenerationType.IDENTITY) // gen giá trị cho khóa chính
     @Column(name = "product_id")
-    private Long productId;
+    private Long Id;
 
     @Column(unique = true, nullable = false, length = 50, name = "barcode")
     private String productCode;      // mã SP / barcode

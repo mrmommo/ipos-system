@@ -5,6 +5,7 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 
+
 @Data
 public class ProductResponse {
     private Long id;
@@ -22,7 +23,7 @@ public class ProductResponse {
         r.setProductCode(p.getProductCode());
         r.setProductName(p.getProductName());
         r.setPrice(p.getPrice());
-        r.setCostPrice(p.getCostPrice());
+        r.setCostPrice(p.getPrice());
         r.setUnit(p.getUnit());
         r.setActive(p.getActive());
         return r;

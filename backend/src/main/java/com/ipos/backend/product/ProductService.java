@@ -72,7 +72,7 @@ public class ProductService {
         p.setProductCode(req.getProductCode());
         p.setProductName(req.getProductName());
         p.setPrice(req.getPrice());
-        p.setCostPrice(req.getCostPrice());
+        p.setPrice(req.getCostPrice());
         p.setUnit(req.getUnit());
         p.setActive(req.getActive() == null || req.getActive());
     }
