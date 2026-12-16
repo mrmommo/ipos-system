@@ -1,5 +1,6 @@
 package com.ipos.backend.product;
 
+import com.ipos.backend.inventory.entity.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

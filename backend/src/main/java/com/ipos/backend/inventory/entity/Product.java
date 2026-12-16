@@ -1,4 +1,4 @@
-package com.ipos.backend.product;
+package com.ipos.backend.inventory.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -18,19 +18,18 @@ import java.math.BigDecimal;
 public class Product {
     @Id   // primary key
     @GeneratedValue(strategy = GenerationType.IDENTITY) // gen giá trị cho khóa chính
-    private Long id;
+    @Column(name = "product_id")
+    private Long productId;
 
-    @Column(unique = true, nullable = false, length = 50)
+    @Column(unique = true, nullable = false, length = 50, name = "barcode")
     private String productCode;      // mã SP / barcode
 
     @Nationalized
-    @Column(nullable = false)
+    @Column(nullable = false, name = "product_name")
     private String productName;
 
     @Column(nullable = false, precision = 18, scale = 2)
     private BigDecimal price;        // giá bán
-
-    private BigDecimal costPrice;    // giá nhập (để tính lợi nhuận)
 
     @Nationalized
     private String unit;             // đơn vị: cái, hộp, kg...

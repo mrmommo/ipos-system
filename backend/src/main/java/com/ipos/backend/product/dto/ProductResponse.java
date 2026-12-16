@@ -1,6 +1,6 @@
 package com.ipos.backend.product.dto;
 
-import com.ipos.backend.product.Product;
+import com.ipos.backend.inventory.entity.Product;
 import lombok.Data;
 
 import java.math.BigDecimal;

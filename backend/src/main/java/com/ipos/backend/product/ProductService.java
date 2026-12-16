@@ -4,6 +4,7 @@ import com.ipos.backend.common.BusinessException;
 import com.ipos.backend.common.ErrorCodes;
 import com.ipos.backend.product.dto.ProductRequest;
 import com.ipos.backend.product.dto.ProductResponse;
+import com.ipos.backend.inventory.entity.Product;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
