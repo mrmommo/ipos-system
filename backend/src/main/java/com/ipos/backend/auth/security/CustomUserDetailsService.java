@@ -1,0 +1,43 @@
+package com.ipos.backend.auth.security;
+
+import com.ipos.backend.auth.entity.Role;
+import com.ipos.backend.auth.entity.User;
+import com.ipos.backend.auth.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class CustomUserDetailsService
+        implements UserDetailsService {
+
+    private final UserRepository userRepository;
+
+    @Override
+    public UserDetails loadUserByUsername(
+            String username)
+            throws UsernameNotFoundException {
+
+        User user =
+                userRepository
+                        .findByUsername(username)
+                        .orElseThrow(() ->
+                                new UsernameNotFoundException(
+                                        "User not found"));
+
+        return org.springframework.security.core.userdetails.User
+                .builder()
+                .username(user.getUsername())
+                .password(user.getPasswordHash())
+                .authorities(
+                        user.getRoles()
+                                .stream()
+                                .map(Role::getCode)
+                                .toArray(String[]::new)
+                )
+                .build();
+    }
+}
